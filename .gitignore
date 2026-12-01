@@ -1,0 +1,7 @@
+# Swift and Xcode build artifacts
+.build/
+.swiftpm/
+DerivedData/
+
+# macOS
+.DS_Store
