@@ -7,6 +7,8 @@ AltDrag is a small macOS menu bar app that lets you move and resize windows from
 
 The modifier combination is configurable from the menu bar icon.
 
+![AltDrag demo: moving and resizing windows](screenshots/demo.gif)
+
 ## Requirements
 
 - macOS 13 (Ventura) or later
@@ -59,6 +61,8 @@ Click the AltDrag icon in the menu bar to:
 - **Enable or disable** AltDrag without quitting it.
 - **Open the Accessibility settings**.
 - **Quit** AltDrag.
+
+![AltDrag menu bar controls](screenshots/toolbar.png)
 
 | Action | Gesture |
 | --- | --- |
