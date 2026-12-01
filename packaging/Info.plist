@@ -14,6 +14,8 @@
     <string>AltDrag</string>
     <key>CFBundleDisplayName</key>
     <string>AltDrag</string>
+    <key>CFBundleIconFile</key>
+    <string>AltDrag</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

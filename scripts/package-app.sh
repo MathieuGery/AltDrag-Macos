@@ -15,6 +15,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/$APP_NAME" "$APP/Contents/MacOS/$APP_NAME"
 cp "$ROOT/packaging/Info.plist" "$APP/Contents/Info.plist"
+cp "$ROOT/packaging/$APP_NAME.icns" "$APP/Contents/Resources/$APP_NAME.icns"
 
 # Ad-hoc signature: gives the bundle a stable identity for the Accessibility permission.
 codesign --force --deep --sign - "$APP"
