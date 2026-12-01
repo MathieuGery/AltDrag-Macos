@@ -39,7 +39,7 @@ Open an issue and include:
 
 ## Releases
 
-Releases are published by the **Release** workflow in [.github/workflows/release.yml](.github/workflows/release.yml). Run it from the **Actions** tab with a `X.Y.Z` version. It refuses to run if the release already exists, sets the bundle version in `packaging/Info.plist` for the build, and publishes the zip and checksum. Keep `packaging/Info.plist` unchanged in pull requests.
+Releases are published by the **Release** workflow in [.github/workflows/release.yml](.github/workflows/release.yml). Run it from the **Actions** tab with a `X.Y.Z` version. It refuses to run if the release already exists, sets the bundle version in `packaging/Info.plist` for the build, and publishes the DMG, ZIP and their SHA-256 checksums. Keep `packaging/Info.plist` unchanged in pull requests.
 
 ## Licensing
 

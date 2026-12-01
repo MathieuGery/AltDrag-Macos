@@ -39,7 +39,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" packaging/Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" packaging/Info.plist
 
-      - name: 🛠️ Build the application
+      - name: 🛠️ Build the application and DMG
         run: ./scripts/package-app.sh
 
       - name: 📦 Create archive and checksum
@@ -49,6 +49,7 @@ jobs:
           cd dist
           ditto -c -k --keepParent AltDrag.app "AltDrag-$VERSION.zip"
           shasum -a 256 "AltDrag-$VERSION.zip" > "AltDrag-$VERSION.zip.sha256"
+          shasum -a 256 "AltDrag-$VERSION.dmg" > "AltDrag-$VERSION.dmg.sha256"
 
       - name: 🚀 Publish the GitHub release
         env:
@@ -58,6 +59,8 @@ jobs:
           gh release create "v$VERSION" \
             "dist/AltDrag-$VERSION.zip" \
             "dist/AltDrag-$VERSION.zip.sha256" \
+            "dist/AltDrag-$VERSION.dmg" \
+            "dist/AltDrag-$VERSION.dmg.sha256" \
             --target "$GITHUB_SHA" \
             --title "AltDrag $VERSION" \
             --generate-notes

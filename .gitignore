@@ -3,5 +3,8 @@
 .swiftpm/
 DerivedData/
 
+# Generated installation images
+/dist/*.dmg
+
 # macOS
 .DS_Store

@@ -16,10 +16,12 @@ The modifier combination is configurable from the menu bar icon.
 
 ### Download a release
 
-Download the latest `AltDrag-<version>.zip` from the [Releases page](../../releases), unzip it and move `AltDrag.app` to your Applications folder. You can check the download against the `.sha256` file published next to it:
+Download the latest `AltDrag-<version>.dmg` from the [Releases page](../../releases), open it and drag `AltDrag.app` onto the Applications shortcut. Eject the disk image, then launch AltDrag from Applications.
+
+A ZIP archive is also available: unzip it and move `AltDrag.app` to your Applications folder. Both formats have a `.sha256` file published next to them to verify the download:
 
 ```bash
-shasum -a 256 -c AltDrag-<version>.zip.sha256
+shasum -a 256 -c AltDrag-<version>.dmg.sha256
 ```
 
 Then follow the [Grant Accessibility permission](#grant-accessibility-permission) steps below.
@@ -32,7 +34,7 @@ cd AltDrag
 ./scripts/package-app.sh
 ```
 
-The script builds the app in release mode and creates `dist/AltDrag.app`. Move it to your Applications folder if you want to keep it:
+The script builds the app in release mode and creates `dist/AltDrag.app` and `dist/AltDrag-<version>.dmg`, using the version in `packaging/Info.plist`. Open the DMG and drag the app onto Applications, or install the bundle directly:
 
 ```bash
 mv dist/AltDrag.app /Applications/
@@ -84,7 +86,7 @@ Sources/AltDrag/AppDelegate.swift  Menu bar icon and menu
 Sources/AltDrag/DragController.swift  Event tap, move and resize logic
 Sources/AltDrag/Settings.swift     Preferences stored in UserDefaults
 packaging/Info.plist               Bundle metadata used when packaging
-scripts/package-app.sh             Builds and packages dist/AltDrag.app
+scripts/package-app.sh             Builds the app bundle and installation DMG
 ```
 
 Build and run without packaging:
@@ -102,7 +104,7 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 
 ## Releasing
 
-Maintainers publish releases from the **Actions** tab: run the **Release** workflow and enter a version such as `1.0.0`. The workflow builds the app, creates the `v<version>` tag, and attaches the zip and its checksum to a new GitHub release.
+Maintainers publish releases from the **Actions** tab: run the **Release** workflow and enter a version such as `1.0.0`. The workflow builds the app and DMG, creates the `v<version>` tag, and attaches the DMG, ZIP and their SHA-256 checksums to a new GitHub release.
 
 ## License
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds AltDrag in release mode and packages it as dist/AltDrag.app.
+# Builds AltDrag in release mode and packages the app and installation DMG.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -22,3 +22,15 @@ codesign --force --deep --sign - "$APP"
 codesign --verify --verbose "$APP"
 
 echo "Application créée : $APP"
+
+VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")"
+DMG="$ROOT/dist/$APP_NAME-$VERSION.dmg"
+STAGING="$(mktemp -d)"
+trap 'rm -rf "$STAGING"' EXIT
+
+ditto "$APP" "$STAGING/$APP_NAME.app"
+ln -s /Applications "$STAGING/Applications"
+hdiutil create -volname "$APP_NAME" -srcfolder "$STAGING" \
+  -format UDZO -ov "$DMG"
+
+echo "Image disque créée : $DMG"
