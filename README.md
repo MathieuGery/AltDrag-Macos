@@ -49,7 +49,7 @@ AltDrag needs access to the Accessibility API to read and change window position
 
 1. Launch AltDrag. macOS asks for permission, or you can open **System Settings > Privacy & Security > Accessibility** yourself.
 2. Enable **AltDrag** in the list. If it is not listed, add `AltDrag.app` with the **+** button.
-3. AltDrag checks for the permission every 2 seconds, so no restart is needed once it is granted.
+3. AltDrag silently checks for the permission every 2 seconds, so no restart is needed once it is granted. The system prompt is requested only once per launch, if permission is missing.
 
 The menu bar icon shows **Accessibility permission required** until the permission is granted. The menu also has a shortcut to the Accessibility settings page.
 
@@ -75,7 +75,7 @@ Resizing has a minimum size of 150 × 100 points.
 
 ## Troubleshooting
 
-- **The icon says "Accessibility permission required"**: check that `AltDrag.app` is enabled in Privacy & Security > Accessibility. If you rebuilt the app and the permission no longer applies, remove the entry and add the app again.
+- **The icon says "Accessibility permission required", even though AltDrag is enabled in System Settings**: quit all running copies of AltDrag and install the app in Applications (do not run it from the DMG). Remove the old AltDrag entry from Privacy & Security > Accessibility, then add `/Applications/AltDrag.app` again and launch that copy. Builds use an ad-hoc signature, so rebuilding or replacing the app can invalidate an earlier permission.
 - **Nothing happens when I drag**: make sure AltDrag is enabled in the menu and at least one modifier is selected. Some windows (for example, system dialogs or windows that do not expose their position through Accessibility) cannot be moved or resized.
 - **Right-click menus do not appear inside a window while the modifiers are held**: this is expected, because right-click is used for resizing.
 

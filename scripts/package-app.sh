@@ -17,7 +17,7 @@ cp "$BIN_DIR/$APP_NAME" "$APP/Contents/MacOS/$APP_NAME"
 cp "$ROOT/packaging/Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/packaging/$APP_NAME.icns" "$APP/Contents/Resources/$APP_NAME.icns"
 
-# Ad-hoc signature: gives the bundle a stable identity for the Accessibility permission.
+# Ad-hoc signature: Accessibility permission may need renewal after replacing the app.
 codesign --force --deep --sign - "$APP"
 codesign --verify --verbose "$APP"
 

@@ -12,6 +12,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         statusItem.button?.toolTip = "AltDrag"
 
+        if !DragController.isAccessibilityTrusted {
+            DragController.requestAccessibilityPermission()
+        }
+
         applyState()
 
         // The permission can be granted after launch: retry starting the event tap periodically.
